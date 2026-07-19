@@ -68,6 +68,17 @@ func TestParseCLIRejectsInvalidTargetsAndPorts(t *testing.T) {
 	}
 }
 
+func TestVersionFlag(t *testing.T) {
+	var stdout bytes.Buffer
+	var stderr bytes.Buffer
+	if status := run([]string{"--version"}, &stdout, &stderr); status != 0 {
+		t.Fatalf("run() status = %d, stderr = %q", status, stderr.String())
+	}
+	if !strings.HasSuffix(stdout.String(), " "+programVersion+"\n") {
+		t.Fatalf("version output = %q", stdout.String())
+	}
+}
+
 func TestShellQuote(t *testing.T) {
 	got := shellQuote("a'b c")
 	want := `'a'"'"'b c'`

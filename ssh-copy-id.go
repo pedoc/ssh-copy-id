@@ -29,6 +29,7 @@ const (
 	defaultPort          = 22
 	defaultRemoteKeyPath = "~/.ssh/authorized_keys"
 	maxConnectAttempts   = 3
+	programVersion       = "2.0.7"
 )
 
 // DeployKey contains the settings needed to install a public key on a host.
@@ -417,10 +418,11 @@ type cliOptions struct {
 	password     string
 	port         int
 	help         bool
+	version      bool
 }
 
 func usage(w io.Writer, program string) {
-	fmt.Fprintf(w, "usage: %s [-h] [-i [IDENTITY_FILE]] [-p [PORT]] [-P [PASSWORD]] [user@]machine\n\n", program)
+	fmt.Fprintf(w, "usage: %s [-h] [-V] [-i [IDENTITY_FILE]] [-p [PORT]] [-P [PASSWORD]] [user@]machine\n\n", program)
 	fprintln(w, "ssh-copy-id by Zhengyi")
 	fprintln(w)
 	fprintln(w, "positional arguments:")
@@ -428,6 +430,7 @@ func usage(w io.Writer, program string) {
 	fprintln(w)
 	fprintln(w, "options:")
 	fprintln(w, "  -h, --help            show this help message and exit")
+	fprintln(w, "  -V, --version         show program's version number and exit")
 	fprintln(w, "  -i [IDENTITY_FILE]    defaults to ~/.ssh/id_rsa.pub")
 	fprintln(w, "  -p [PORT]             defaults to 22")
 	fprintln(w, "  -P [PASSWORD]         password")
@@ -441,6 +444,8 @@ func parseCLI(args []string) (cliOptions, error) {
 		switch argument {
 		case "-h", "--help":
 			options.help = true
+		case "-V", "--version":
+			options.version = true
 		case "-i", "-p", "-P":
 			option := argument
 			if i+1 >= len(args) || strings.HasPrefix(args[i+1], "-") {
@@ -466,7 +471,7 @@ func parseCLI(args []string) (cliOptions, error) {
 			positionals = append(positionals, argument)
 		}
 	}
-	if options.help {
+	if options.help || options.version {
 		return options, nil
 	}
 	if len(positionals) != 1 {
@@ -522,6 +527,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 	}
 	if options.help {
 		usage(stdout, program)
+		return 0
+	}
+	if options.version {
+		fmt.Fprintf(stdout, "%s %s\n", program, programVersion)
 		return 0
 	}
 

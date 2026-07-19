@@ -7,7 +7,7 @@ A Go and Python implementation of [ssh-copy-id](https://linux.die.net/man/1/ssh-
 
 ```sh
 go build -o ssh-copy-id ssh-copy-id.go
-./ssh-copy-id [-h] [-i IDENTITY_FILE] [-p PORT] [-P PASSWORD] [user@]machine
+./ssh-copy-id [-h] [-V] [-i IDENTITY_FILE] [-p PORT] [-P PASSWORD] [user@]machine
 ```
 
 The Go version keeps the Python program's behavior: it creates a 4096-bit RSA
