@@ -352,7 +352,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "fabric", specifier = ">=3.2.2,<4.0.0" }]
+requires-dist = [{ name = "fabric" }]
 
 [[package]]
 name = "typing-extensions"
